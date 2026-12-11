@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: chessora
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_ORIGIN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: APPS_SCRIPT_URL
+        sync: false
+      - key: APPS_SCRIPT_SHARED_SECRET
+        sync: false
+      - key: EMAIL_CODE_PEPPER
+        sync: false
